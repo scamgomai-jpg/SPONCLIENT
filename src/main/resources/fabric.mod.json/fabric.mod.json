@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "sponclient",
+  "version": "${version}",
+  "name": "SPONCLIENT",
+  "description": "A custom Minecraft client.",
+  "authors": ["SPONCLIENT"],
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "com.sponclient.SponClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
