@@ -24,6 +24,8 @@ public class SponClient implements ClientModInitializer {
             category
         ));
 
+        SponHud.register();
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenu.consumeClick()) {
                 if (client.screen == null) {
