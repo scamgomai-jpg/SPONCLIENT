@@ -2,6 +2,7 @@ package com.sponclient;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 public class SponScreen extends Screen {
@@ -61,8 +62,10 @@ public class SponScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        if (event.button() == 0) {
             int cx = this.width / 2;
             int cy = this.height / 2;
             int left = cx - 190;
@@ -83,7 +86,7 @@ public class SponScreen extends Screen {
                 if (row >= 0 && row <= 4) return true;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
