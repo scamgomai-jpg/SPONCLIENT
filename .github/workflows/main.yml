@@ -22,7 +22,7 @@ jobs:
       - name: Build
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14.3'
+          gradle-version: '9.2.0'
 
       - name: Compile SPONCLIENT
         run: gradle build --no-daemon
@@ -32,3 +32,4 @@ jobs:
         with:
           name: SPONCLIENT-JAR
           path: build/libs/*.jar
+          if-no-files-found: error
