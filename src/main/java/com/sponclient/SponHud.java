@@ -33,6 +33,9 @@ public final class SponHud {
                 mc.player.getX(), mc.player.getY(), mc.player.getZ());
             y = panel(g, mc, "XYZ", xyz, 10, y);
         }
+        if (VisualSettings.potionHud) {
+            y = panel(g, mc, "EFFECTS", Integer.toString(mc.player.getActiveEffects().size()), 10, y);
+        }
 
         if (VisualSettings.keystrokes) {
             int x = 10;
