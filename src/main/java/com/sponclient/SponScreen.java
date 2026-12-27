@@ -25,19 +25,20 @@ public class SponScreen extends Screen {
         int left = cx - 190;
         int top = cy - 112;
 
-        g.fill(left, top, left + 380, top + 224, 0xF20B0A16);
-        g.fill(left, top, left + 380, top + 3, 0xFFB56CFF);
-        g.fill(left, top + 3, left + 104, top + 224, 0xE51A1428);
-        g.drawString(this.font, "SPONCLIENT", left + 14, top + 15, 0xFFCC91FF);
-        g.drawString(this.font, "1.21.11  |  CLIENT MENU", left + 14, top + 31, 0xFFAAA2BC);
+        g.fill(left, top, left + 380, top + 224, 0xF2081420);
+        g.fill(left, top, left + 380, top + 3, 0xFF35D9E8);
+        g.fill(left, top + 3, left + 104, top + 224, 0xE5163040);
+        drawVoidSpecks(g, left, top);
+        g.drawString(this.font, "SPONCLIENT", left + 14, top + 15, 0xFF8AF5FF);
+        g.drawString(this.font, "1.21.11  |  OCEAN VOID", left + 14, top + 31, 0xFF91B8C2);
 
         drawTab(g, left + 12, top + 57, "HOME", false);
         drawTab(g, left + 12, top + 81, "VISUAL", visualTab);
         drawTab(g, left + 12, top + 105, "MODS", false);
         drawTab(g, left + 12, top + 129, "SETTINGS", false);
 
-        g.drawString(this.font, "VISUAL SETTINGS", left + 122, top + 17, 0xFFFFFFFF);
-        g.drawString(this.font, "Tuy chinh hien thi trong game", left + 122, top + 33, 0xFFB8AFC8);
+        g.drawString(this.font, "VISUAL SETTINGS", left + 122, top + 17, 0xFFE8FAFC);
+        g.drawString(this.font, "Customize your in-game display", left + 122, top + 33, 0xFF91B8C2);
 
         drawToggle(g, left + 122, top + 61, "Custom Crosshair", customCrosshair);
         drawToggle(g, left + 122, top + 91, "FPS Counter", fpsCounter);
@@ -45,20 +46,25 @@ public class SponScreen extends Screen {
         drawToggle(g, left + 122, top + 151, "Potion HUD", potionHud);
         drawToggle(g, left + 122, top + 181, "Keystrokes", keystrokes);
 
-        g.drawString(this.font, "RIGHT SHIFT  -  CLOSE", left + 12, top + 205, 0xFFAAA2BC);
+        g.drawString(this.font, "RIGHT SHIFT  -  CLOSE", left + 12, top + 205, 0xFF91B8C2);
         super.render(g, mouseX, mouseY, delta);
     }
 
+    private void drawVoidSpecks(GuiGraphics g, int left, int top) {
+        int[][] points = {{112,8},{350,12},{365,42},{108,70},{358,86},{116,116},{346,139},{365,178},{110,198},{330,210},{292,8},{250,215},{180,10},{370,112}};
+        for (int[] p : points) g.fill(left + p[0], top + p[1], left + p[0] + 2, top + p[1] + 2, 0x6635D9E8);
+    }
+
     private void drawTab(GuiGraphics g, int x, int y, String label, boolean selected) {
-        if (selected) g.fill(x, y - 4, x + 80, y + 15, 0xFF553078);
-        g.drawString(this.font, label, x + 7, y, selected ? 0xFFFFFFFF : 0xFFB8AFC8);
+        if (selected) { g.fill(x, y - 4, x + 80, y + 15, 0xFF14566A); g.fill(x, y - 4, x + 2, y + 15, 0xFF35D9E8); }
+        g.drawString(this.font, label, x + 7, y, selected ? 0xFFE8FAFC : 0xFF91B8C2);
     }
 
     private void drawToggle(GuiGraphics g, int x, int y, String label, boolean enabled) {
-        g.drawString(this.font, label, x, y, 0xFFEDEAF5);
-        int color = enabled ? 0xFF8E55C8 : 0xFF514B5C;
+        g.drawString(this.font, label, x, y, 0xFFE8FAFC);
+        int color = enabled ? 0xFF168DA0 : 0xFF34515C;
         g.fill(x + 205, y - 3, x + 244, y + 10, color);
-        g.drawCenteredString(this.font, enabled ? "ON" : "OFF", x + 224, y - 1, 0xFFFFFFFF);
+        g.drawCenteredString(this.font, enabled ? "ON" : "OFF", x + 224, y - 1, 0xFFE8FAFC);
     }
 
     @Override
