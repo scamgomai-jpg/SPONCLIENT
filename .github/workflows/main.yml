@@ -1,4 +1,5 @@
 name: Build SPONCLIENT
+# Rebuild using Gradle 9.2.0 for Fabric Loom compatibility
 
 on:
   workflow_dispatch:
